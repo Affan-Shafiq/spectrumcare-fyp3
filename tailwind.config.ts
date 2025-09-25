@@ -13,6 +13,9 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        inter: ['Inter', 'sans-serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -56,6 +59,14 @@ export default {
           "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
+        },
+        spectrum: {
+          'main-bg': "hsl(var(--spectrum-main-bg))",
+          'card-bg': "hsl(var(--spectrum-card-bg))",
+          'text-primary': "hsl(var(--spectrum-text-primary))",
+          'accent-primary': "hsl(var(--spectrum-accent-primary))",
+          'accent-success': "hsl(var(--spectrum-accent-success))",
+          'accent-info': "hsl(var(--spectrum-accent-info))",
         },
       },
       borderRadius: {

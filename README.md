@@ -1,73 +1,125 @@
-# Welcome to your Lovable project
+# SpectrumCare Admin Dashboard
 
-## Project info
+A professional admin dashboard for the SpectrumCare autism screening and care application, built for Final Year Project (FYP) demonstration.
 
-**URL**: https://lovable.dev/projects/69365801-9dc5-4248-b730-8c049c4beb7c
+## 🚀 Quick Start
 
-## How can I edit this code?
+### Demo Credentials
+- **Username**: `admin@spectrumcare.com`
+- **Password**: `admin123`
 
-There are several ways of editing your application.
+### Features
+- **Dashboard Overview**: Key metrics and system status
+- **User Activity Analytics**: Interactive charts and engagement tracking  
+- **ML Model Reports**: Performance metrics and screening results
+- **Community Moderation**: Content management and safety controls
+- **Responsive Design**: Works on desktop and tablet devices
 
-**Use Lovable**
+### Technology Stack
+- React 18 with TypeScript
+- Tailwind CSS with custom design system
+- Shadcn/ui components
+- Recharts for data visualization
+- React Router for navigation
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/69365801-9dc5-4248-b730-8c049c4beb7c) and start prompting.
+## 📊 Dashboard Features
 
-Changes made via Lovable will be committed automatically to this repo.
+### 🏠 Dashboard Home
+- Total users: 1,247 registered
+- Active users: 892 this month  
+- Screenings completed: 2,156
+- Community posts: 743
+- ML accuracy: 89.4%
 
-**Use your preferred IDE**
+### 📈 User Activity Analytics
+- Daily active user trends
+- Screening completion rates
+- Community engagement metrics
+- Interactive charts and visualizations
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### 🧠 ML Model Reports  
+- Model accuracy: 89.4%
+- Precision: 87.2%
+- Recall: 91.8%
+- F1 Score: 89.4%
+- Recent screening results with risk levels
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### 👥 Community Moderation
+- Review flagged posts
+- Approve/remove content
+- Track moderation statistics
+- Content categorization system
 
-Follow these steps:
+## 🎨 Design System
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+The dashboard uses the SpectrumCare brand colors:
+- **#D7DEE5** - Main background
+- **#F4F5F7** - Card backgrounds  
+- **#2E3039** - Primary text and dark buttons
+- **#FF7700** - Primary accent (CTA buttons)
+- **#26694B** - Success states
+- **#3D9CE1** - Info accents and links
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## 📱 Responsive Design
 
-# Step 3: Install the necessary dependencies.
-npm i
+- ✅ Desktop (1024px+)
+- ✅ Tablet (768px - 1023px)  
+- ✅ Mobile-friendly navigation
+- ✅ Collapsible sidebar
+- ✅ Touch-friendly interactions
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+## ♿ Accessibility
+
+- Semantic HTML structure
+- ARIA labels for screen readers
+- Keyboard navigation support
+- High contrast color ratios
+- Alternative text for icons
+
+## 🔧 Development
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server  
 npm run dev
+
+# Build for production
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+## 📋 Mock Data
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+The dashboard uses realistic mock data for demonstration:
+- User profiles with activity history
+- Screening results with risk assessments  
+- Community posts with moderation states
+- ML performance metrics
+- Weekly activity trends
 
-**Use GitHub Codespaces**
+## ��� Future Enhancements (FYP 3)
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- Backend API integration
+- Real database connections
+- User management system
+- Advanced analytics
+- Export functionality
+- Real-time notifications
+- Audit logging
 
-## What technologies are used for this project?
+## 📚 Documentation
 
-This project is built with:
+See `DOCUMENTATION.md` for detailed technical documentation, architecture overview, and FYP evaluation criteria.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 🎯 FYP Demonstration
 
-## How can I deploy this project?
+This dashboard demonstrates 50-70% functionality as required for FYP 2 evaluation, showcasing:
+- Modern React development practices
+- Professional UI/UX design
+- Data visualization capabilities  
+- Component architecture
+- Responsive web design
+- Accessibility considerations
 
-Simply open [Lovable](https://lovable.dev/projects/69365801-9dc5-4248-b730-8c049c4beb7c) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Built with ❤️ for autism screening and care support.
