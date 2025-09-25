@@ -44,10 +44,15 @@ export const LoginPage = ({ onLogin }: LoginPageProps) => {
       <Card className="w-full max-w-md spectrum-card">
         <CardHeader className="text-center">
           <div className="mb-4">
-            <div className="w-16 h-16 bg-gradient-to-br from-spectrum-accent-primary to-spectrum-accent-info rounded-full mx-auto flex items-center justify-center">
-              <span className="text-2xl font-bold text-white">SC</span>
-            </div>
-          </div>
+  <div className="w-16 h-16 rounded-full mx-auto flex items-center justify-center overflow-hidden">
+    <img 
+      src="/spectrum_care_logo.png"
+      alt="SpectrumCare Logo"
+      className="w-16 h-16 object-contain"
+    />
+  </div>
+</div>
+
           <CardTitle className="text-2xl font-bold text-spectrum-text-primary">
             SpectrumCare Admin
           </CardTitle>

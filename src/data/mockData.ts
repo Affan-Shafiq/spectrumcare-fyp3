@@ -74,8 +74,8 @@ export const dashboardMetrics: DashboardMetrics = {
 export const mockUsers: User[] = [
   {
     id: '1',
-    name: 'Sarah Johnson',
-    email: 'sarah.j@email.com',
+    name: 'Abdur Rahman',
+    email: 'mani@email.com',
     registrationDate: '2024-01-15',
     lastActive: '2024-01-20',
     screeningsCompleted: 3,
@@ -84,8 +84,8 @@ export const mockUsers: User[] = [
   },
   {
     id: '2',
-    name: 'Michael Chen',
-    email: 'mchen@email.com',
+    name: 'Hammad',
+    email: 'hammad@email.com',
     registrationDate: '2024-01-10',
     lastActive: '2024-01-19',
     screeningsCompleted: 1,
@@ -94,8 +94,8 @@ export const mockUsers: User[] = [
   },
   {
     id: '3',
-    name: 'Emily Rodriguez',
-    email: 'emily.r@email.com',
+    name: 'Affan',
+    email: 'affan@email.com',
     registrationDate: '2024-01-05',
     lastActive: '2024-01-15',
     screeningsCompleted: 5,
@@ -109,7 +109,7 @@ export const mockScreeningResults: ScreeningResult[] = [
   {
     id: 'sc1',
     userId: '1',
-    userName: 'Sarah Johnson',
+    userName: 'Ali',
     date: '2024-01-20',
     score: 65,
     riskLevel: 'moderate',
@@ -119,7 +119,7 @@ export const mockScreeningResults: ScreeningResult[] = [
   {
     id: 'sc2',
     userId: '2',
-    userName: 'Michael Chen',
+    userName: 'Usman',
     date: '2024-01-19',
     score: 35,
     riskLevel: 'low',
@@ -129,7 +129,7 @@ export const mockScreeningResults: ScreeningResult[] = [
   {
     id: 'sc3',
     userId: '3',
-    userName: 'Emily Rodriguez',
+    userName: 'Umer',
     date: '2024-01-18',
     score: 78,
     riskLevel: 'high',
@@ -143,7 +143,7 @@ export const mockCommunityPosts: CommunityPost[] = [
   {
     id: 'post1',
     userId: '1',
-    userName: 'Sarah Johnson',
+    userName: 'Hammad',
     content: 'Looking for advice on helping my child with social interactions at school. Any tips from other parents?',
     timestamp: '2024-01-20T10:30:00Z',
     flagged: false,
@@ -154,7 +154,7 @@ export const mockCommunityPosts: CommunityPost[] = [
   {
     id: 'post2',
     userId: '2',
-    userName: 'Michael Chen',
+    userName: 'Meekal',
     content: 'Great experience with the screening process! Very thorough and helpful.',
     timestamp: '2024-01-19T15:45:00Z',
     flagged: false,
@@ -176,7 +176,7 @@ export const mockCommunityPosts: CommunityPost[] = [
   {
     id: 'post4',
     userId: '4',
-    userName: 'Lisa Wang',
+    userName: 'Ammar',
     content: 'Sharing some helpful resources I found for autism support groups in our area.',
     timestamp: '2024-01-17T09:20:00Z',
     flagged: false,
