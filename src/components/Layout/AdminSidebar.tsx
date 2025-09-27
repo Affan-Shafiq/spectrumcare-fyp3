@@ -5,6 +5,8 @@ import {
   Users, 
   Brain, 
   MessageSquare, 
+  FileText,
+  UserCheck,
   LogOut,
   Menu,
   X
@@ -36,6 +38,16 @@ const sidebarItems = [
     title: "Community",
     href: "/community",
     icon: MessageSquare
+  },
+  {
+    title: "Content",
+    href: "/content",
+    icon: FileText
+  },
+  {
+    title: "Therapists",
+    href: "/therapists",
+    icon: UserCheck
   }
 ];
 

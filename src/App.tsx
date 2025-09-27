@@ -9,6 +9,8 @@ import { DashboardHome } from "./pages/DashboardHome";
 import { UserActivityPage } from "./pages/UserActivityPage";
 import { MLReportsPage } from "./pages/MLReportsPage";
 import { CommunityModerationPage } from "./pages/CommunityModerationPage";
+import { ContentManagementPage } from "./pages/ContentManagementPage";
+import { TherapistVerificationPage } from "./pages/TherapistVerificationPage";
 import { AdminLayout } from "./components/Layout/AdminLayout";
 
 const queryClient = new QueryClient();
@@ -40,6 +42,8 @@ const App = () => {
                 <Route path="/user-activity" element={<UserActivityPage />} />
                 <Route path="/ml-reports" element={<MLReportsPage />} />
                 <Route path="/community" element={<CommunityModerationPage />} />
+                <Route path="/content" element={<ContentManagementPage />} />
+                <Route path="/therapists" element={<TherapistVerificationPage />} />
                 <Route path="*" element={<Navigate to="/dashboard" replace />} />
               </Routes>
             </AdminLayout>
