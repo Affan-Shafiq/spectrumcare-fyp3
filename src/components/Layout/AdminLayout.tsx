@@ -8,10 +8,10 @@ interface AdminLayoutProps {
 
 export const AdminLayout = ({ children, onLogout }: AdminLayoutProps) => {
   return (
-    <div className="min-h-screen bg-background flex">
+    <div className="min-h-screen bg-background flex flex-col lg:flex-row">
       <AdminSidebar onLogout={onLogout} />
       <main className="flex-1 overflow-auto">
-        <div className="p-6">
+        <div className="p-3 sm:p-4 lg:p-6">
           {children}
         </div>
       </main>

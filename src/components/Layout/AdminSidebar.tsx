@@ -41,30 +41,68 @@ const sidebarItems = [
 
 export const AdminSidebar = ({ onLogout }: SidebarProps) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
 
   return (
-    <div className={cn(
-      "bg-spectrum-text-primary text-white transition-all duration-300 flex flex-col",
-      isCollapsed ? "w-16" : "w-64"
-    )}>
-      {/* Header */}
-      <div className="p-4 border-b border-white/10 flex items-center justify-between">
-        {!isCollapsed && (
+    <>
+      {/* Mobile Menu Button */}
+      <div className="lg:hidden bg-spectrum-text-primary text-white p-4 flex items-center justify-between">
+        <div>
+          <h1 className="text-lg font-bold">SpectrumCare</h1>
+          <p className="text-xs text-white/70">Admin Dashboard</p>
+        </div>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="text-white hover:bg-white/10"
+        >
+          {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </Button>
+      </div>
+
+      {/* Sidebar */}
+      <div className={cn(
+        "bg-spectrum-text-primary text-white transition-all duration-300 flex flex-col",
+        "lg:relative lg:translate-x-0",
+        isMobileMenuOpen ? "fixed inset-0 z-50 lg:relative" : "hidden lg:flex",
+        isCollapsed ? "lg:w-16" : "lg:w-64",
+        "w-full lg:w-auto"
+      )}>
+        {/* Desktop Header */}
+        <div className="hidden lg:flex p-4 border-b border-white/10 items-center justify-between">
+          {!isCollapsed && (
+            <div>
+              <h1 className="text-xl font-bold">SpectrumCare</h1>
+              <p className="text-sm text-white/70">Admin Dashboard</p>
+            </div>
+          )}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setIsCollapsed(!isCollapsed)}
+            className="text-white hover:bg-white/10"
+          >
+            {isCollapsed ? <Menu className="h-5 w-5" /> : <X className="h-5 w-5" />}
+          </Button>
+        </div>
+
+        {/* Mobile Header */}
+        <div className="lg:hidden p-4 border-b border-white/10 flex items-center justify-between">
           <div>
             <h1 className="text-xl font-bold">SpectrumCare</h1>
             <p className="text-sm text-white/70">Admin Dashboard</p>
           </div>
-        )}
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          className="text-white hover:bg-white/10"
-        >
-          {isCollapsed ? <Menu className="h-5 w-5" /> : <X className="h-5 w-5" />}
-        </Button>
-      </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="text-white hover:bg-white/10"
+          >
+            <X className="h-5 w-5" />
+          </Button>
+        </div>
 
       {/* Navigation */}
       <nav className="flex-1 p-4">
@@ -75,18 +113,19 @@ export const AdminSidebar = ({ onLogout }: SidebarProps) => {
             
             return (
               <li key={item.href}>
-                <NavLink
-                  to={item.href}
-                  className={cn(
-                    "flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors",
-                    isActive 
-                      ? "bg-spectrum-accent-primary text-white" 
-                      : "text-white/80 hover:bg-white/10 hover:text-white"
-                  )}
-                >
-                  <Icon className="h-5 w-5 flex-shrink-0" />
-                  {!isCollapsed && <span className="font-medium">{item.title}</span>}
-                </NavLink>
+                 <NavLink
+                   to={item.href}
+                   onClick={() => setIsMobileMenuOpen(false)}
+                   className={cn(
+                     "flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors",
+                     isActive 
+                       ? "bg-spectrum-accent-primary text-white" 
+                       : "text-white/80 hover:bg-white/10 hover:text-white"
+                   )}
+                 >
+                   <Icon className="h-5 w-5 flex-shrink-0" />
+                   {(!isCollapsed || window.innerWidth < 1024) && <span className="font-medium">{item.title}</span>}
+                 </NavLink>
               </li>
             );
           })}
@@ -104,9 +143,10 @@ export const AdminSidebar = ({ onLogout }: SidebarProps) => {
           )}
         >
           <LogOut className="h-5 w-5" />
-          {!isCollapsed && <span className="ml-3">Logout</span>}
+          {(!isCollapsed || window.innerWidth < 1024) && <span className="ml-3">Logout</span>}
         </Button>
       </div>
-    </div>
+      </div>
+    </>
   );
 };

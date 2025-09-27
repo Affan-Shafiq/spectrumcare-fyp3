@@ -34,10 +34,10 @@ const ChartContainer = React.forwardRef<
   return (
     <div
       ref={ref}
-      className={cn("flex aspect-video justify-center text-xs", className)}
+      className={cn("flex justify-center text-xs overflow-hidden", className)}
       {...props}
     >
-      <div className="w-full">
+      <div className="w-full min-w-0">
         {children}
       </div>
     </div>
