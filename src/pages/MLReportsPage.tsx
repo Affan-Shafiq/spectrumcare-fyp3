@@ -122,7 +122,7 @@ export const MLReportsPage = () => {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <div className="text-sm font-medium text-muted-foreground">Model Type</div>
-                <div className="text-lg font-semibold">Random Forest Classifier</div>
+                <div className="text-lg font-semibold">Linear Regression</div>
               </div>
               <div>
                 <div className="text-sm font-medium text-muted-foreground">Version</div>
@@ -130,11 +130,11 @@ export const MLReportsPage = () => {
               </div>
               <div>
                 <div className="text-sm font-medium text-muted-foreground">Training Data</div>
-                <div className="text-lg font-semibold">15,847 samples</div>
+                <div className="text-lg font-semibold">1000 samples</div>
               </div>
               <div>
                 <div className="text-sm font-medium text-muted-foreground">Features</div>
-                <div className="text-lg font-semibold">42 behavioral indicators</div>
+                <div className="text-lg font-semibold">22 behavioral indicators</div>
               </div>
             </div>
             
