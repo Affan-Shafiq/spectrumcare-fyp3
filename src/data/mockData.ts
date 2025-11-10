@@ -193,7 +193,7 @@ export const mockMLStats: MLModelStats = {
   recall: 98.7,
   f1Score: 89.4,
   totalPredictions: 1024,
-  lastUpdated: '2025-10-9T08:00:00Z'
+  lastUpdated: '2025-10-09T08:00:00Z'
 };
 
 // Mock Activity Data for Charts
