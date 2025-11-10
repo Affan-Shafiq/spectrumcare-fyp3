@@ -66,7 +66,7 @@ export const dashboardMetrics: DashboardMetrics = {
   activeUsers: 892,
   screeningsCompleted: 2156,
   communityPosts: 743,
-  avgAccuracy: 89.4,
+  avgAccuracy: 97.8,
   newUsersThisWeek: 34
 };
 
@@ -113,7 +113,7 @@ export const mockScreeningResults: ScreeningResult[] = [
     date: '2024-01-20',
     score: 65,
     riskLevel: 'moderate',
-    accuracy: 92.3,
+    accuracy: 92.9,
     duration: 15
   },
   {
@@ -123,7 +123,7 @@ export const mockScreeningResults: ScreeningResult[] = [
     date: '2024-01-19',
     score: 35,
     riskLevel: 'low',
-    accuracy: 89.7,
+    accuracy: 93.7,
     duration: 12
   },
   {
@@ -188,12 +188,12 @@ export const mockCommunityPosts: CommunityPost[] = [
 
 // Mock ML Model Statistics
 export const mockMLStats: MLModelStats = {
-  accuracy: 89.4,
-  precision: 87.2,
-  recall: 91.8,
+  accuracy: 98,
+  precision: 97.5,
+  recall: 98.7,
   f1Score: 89.4,
-  totalPredictions: 2156,
-  lastUpdated: '2024-01-20T08:00:00Z'
+  totalPredictions: 1024,
+  lastUpdated: '2025-10-9T08:00:00Z'
 };
 
 // Mock Activity Data for Charts
