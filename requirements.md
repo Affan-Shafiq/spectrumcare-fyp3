@@ -273,3 +273,19 @@
 6. Should we keep details of disapproved/rejected therapists?
    1. To prevent duplication attempts.
    2. in case we do show a 'submit another request' to the rejected therapist on the mobile app.
+
+
+
+
+
+
+---
+---
+---
+
+### Work on backend started as of 11 pm, 21 dec 20205
+What i've been doing:
+   - Get Firebase service account key
+     - Firebase Console → Project Settings → Service Accounts → Generate new private key
+     - Saved as: F:\data\Uni\FYP\spectrum-care-d8... .json 
+     - **NEVER COMMIT**

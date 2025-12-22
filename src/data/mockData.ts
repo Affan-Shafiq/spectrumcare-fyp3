@@ -60,6 +60,26 @@ export interface ActivityData {
   posts: number;
 }
 
+export interface TherapistProfile {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  specialization: string[];
+  experience: number;
+  qualifications: string[];
+  location: string;
+  applicationDate: string;
+  status: 'pending' | 'approved' | 'rejected' | 'under-review';
+  documents: {
+    license: string;
+    certificate: string;
+    resume: string;
+  };
+  rating?: number;
+  sessionsCompleted?: number;
+}
+
 // Mock Dashboard Metrics
 export const dashboardMetrics: DashboardMetrics = {
   totalUsers: 1247,
@@ -207,190 +227,6 @@ export const mockActivityData: ActivityData[] = [
   { date: '2024-01-20', users: 73, screenings: 45, posts: 16 }
 ];
 
-// New interfaces for content management
-export interface BlogPost {
-  id: string;
-  title: string;
-  content: string;
-  author: string;
-  publishDate: string;
-  status: 'draft' | 'published' | 'archived';
-  category: 'autism-awareness' | 'parenting-tips' | 'research' | 'therapy';
-  views: number;
-  tags: string[];
-}
-
-export interface VideoContent {
-  id: string;
-  title: string;
-  description: string;
-  youtubeUrl: string;
-  thumbnail: string;
-  duration: string;
-  uploadDate: string;
-  status: 'active' | 'inactive';
-  category: 'educational' | 'therapy-techniques' | 'success-stories' | 'expert-talks';
-  views: number;
-  ageGroup: 'toddlers' | 'children' | 'teens' | 'adults' | 'parents';
-}
-
-export interface GameContent {
-  id: string;
-  name: string;
-  description: string;
-  category: 'social-skills' | 'communication' | 'sensory' | 'cognitive';
-  difficulty: 'easy' | 'medium' | 'hard';
-  ageGroup: '3-5' | '6-8' | '9-12' | '13-16';
-  levels: number;
-  status: 'active' | 'inactive' | 'maintenance';
-  downloads: number;
-  rating: number;
-  lastUpdated: string;
-}
-
-export interface TherapistProfile {
-  id: string;
-  name: string;
-  email: string;
-  phone: string;
-  specialization: string[];
-  experience: number;
-  qualifications: string[];
-  location: string;
-  applicationDate: string;
-  status: 'pending' | 'approved' | 'rejected' | 'under-review';
-  documents: {
-    license: string;
-    certificate: string;
-    resume: string;
-  };
-  rating?: number;
-  sessionsCompleted?: number;
-}
-
-// Mock Blog Posts
-export const mockBlogs: BlogPost[] = [
-  {
-    id: 'blog1',
-    title: 'Understanding Early Signs of Autism in Toddlers',
-    content: 'Early identification and intervention are crucial for children with autism...',
-    author: 'Dr. Sarah Ahmed',
-    publishDate: '2024-01-15',
-    status: 'published',
-    category: 'autism-awareness',
-    views: 1247,
-    tags: ['early-signs', 'toddlers', 'intervention']
-  },
-  {
-    id: 'blog2',
-    title: 'Effective Communication Strategies for Parents',
-    content: 'Building strong communication with your autistic child requires patience...',
-    author: 'Dr. Muhammad Ali',
-    publishDate: '2024-01-12',
-    status: 'published',
-    category: 'parenting-tips',
-    views: 892,
-    tags: ['communication', 'parenting', 'strategies']
-  },
-  {
-    id: 'blog3',
-    title: 'Latest Research in Autism Therapy Techniques',
-    content: 'Recent studies show promising results in behavioral intervention methods...',
-    author: 'Prof. Fatima Khan',
-    publishDate: '2024-01-10',
-    status: 'draft',
-    category: 'research',
-    views: 0,
-    tags: ['research', 'therapy', 'behavioral']
-  }
-];
-
-// Mock Video Content
-export const mockVideos: VideoContent[] = [
-  {
-    id: 'video1',
-    title: 'Social Skills Training for Children with Autism',
-    description: 'Learn effective techniques to help children develop social skills through interactive activities.',
-    youtubeUrl: 'https://youtube.com/watch?v=example1',
-    thumbnail: '/api/placeholder/320/180',
-    duration: '15:32',
-    uploadDate: '2024-01-18',
-    status: 'active',
-    category: 'therapy-techniques',
-    views: 2341,
-    ageGroup: 'children'
-  },
-  {
-    id: 'video2',
-    title: 'Parent Success Story: Journey with Autism',
-    description: 'Inspiring story from a parent sharing their experience and progress.',
-    youtubeUrl: 'https://youtube.com/watch?v=example2',
-    thumbnail: '/api/placeholder/320/180',
-    duration: '12:45',
-    uploadDate: '2024-01-16',
-    status: 'active',
-    category: 'success-stories',
-    views: 1876,
-    ageGroup: 'parents'
-  },
-  {
-    id: 'video3',
-    title: 'Understanding Sensory Processing',
-    description: 'Expert explanation of sensory processing challenges and solutions.',
-    youtubeUrl: 'https://youtube.com/watch?v=example3',
-    thumbnail: '/api/placeholder/320/180',
-    duration: '18:20',
-    uploadDate: '2024-01-14',
-    status: 'inactive',
-    category: 'expert-talks',
-    views: 1432,
-    ageGroup: 'adults'
-  }
-];
-
-// Mock Games
-export const mockGames: GameContent[] = [
-  {
-    id: 'game1',
-    name: 'Emotion Detective',
-    description: 'Help children identify and understand different emotions through interactive scenarios.',
-    category: 'social-skills',
-    difficulty: 'easy',
-    ageGroup: '6-8',
-    levels: 12,
-    status: 'active',
-    downloads: 3420,
-    rating: 4.7,
-    lastUpdated: '2024-01-15'
-  },
-  {
-    id: 'game2',
-    name: 'Communication Builder',
-    description: 'Practice communication skills through fun dialogue exercises and scenarios.',
-    category: 'communication',
-    difficulty: 'medium',
-    ageGroup: '9-12',
-    levels: 18,
-    status: 'active',
-    downloads: 2180,
-    rating: 4.5,
-    lastUpdated: '2024-01-12'
-  },
-  {
-    id: 'game3',
-    name: 'Sensory Explorer',
-    description: 'Interactive sensory activities to help with sensory processing challenges.',
-    category: 'sensory',
-    difficulty: 'easy',
-    ageGroup: '3-5',
-    levels: 8,
-    status: 'maintenance',
-    downloads: 1950,
-    rating: 4.3,
-    lastUpdated: '2024-01-08'
-  }
-];
-
 // Mock Therapist Applications
 export const mockTherapists: TherapistProfile[] = [
   {
@@ -447,9 +283,3 @@ export const mockTherapists: TherapistProfile[] = [
     }
   }
 ];
-
-// Login credentials for mock authentication
-export const mockCredentials = {
-  username: 'admin@spectrumcare.com',
-  password: 'admin123'
-};

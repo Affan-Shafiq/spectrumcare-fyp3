@@ -1,132 +1,293 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
-  Plus, 
-  Edit2, 
-  Trash2, 
-  Eye, 
-  EyeOff, 
-  Play, 
-  FileText, 
-  Gamepad2,
+import { useToast } from "@/hooks/use-toast";
+import {
+  Edit2,
+  Trash2,
+  Eye,
+  EyeOff,
+  Play,
+  FileText,
   Calendar,
-  Download,
-  Star
+  User,
+  Plus
 } from "lucide-react";
-import { mockBlogs, mockVideos, mockGames, BlogPost, VideoContent, GameContent } from "@/data/mockData";
+import {
+  Blog,
+  Video,
+  getAllBlogs,
+  getAllVideos,
+  createBlog,
+  createVideo,
+  updateBlog,
+  updateVideo,
+  toggleBlogVisibility,
+  toggleVideoVisibility,
+  deleteBlog,
+  deleteVideo,
+  CreateBlogData,
+  CreateVideoData,
+  UpdateBlogData,
+  UpdateVideoData
+} from "@/services/contentService";
+import { BlogViewDialog } from "@/components/content/BlogViewDialog";
+import { BlogEditDialog } from "@/components/content/BlogEditDialog";
+import { VideoViewDialog } from "@/components/content/VideoViewDialog";
+import { VideoEditDialog } from "@/components/content/VideoEditDialog";
+import { DeleteConfirmDialog } from "@/components/content/DeleteConfirmDialog";
+import { AddContentForm } from "@/components/content/AddContentForm";
 
 export const ContentManagementPage = () => {
-  const [blogs, setBlogs] = useState(mockBlogs);
-  const [videos, setVideos] = useState(mockVideos);
-  const [games, setGames] = useState(mockGames);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [blogs, setBlogs] = useState<Blog[]>([]);
+  const [videos, setVideos] = useState<Video[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("blogs");
+  const { toast } = useToast();
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'published':
-      case 'active':
-        return 'bg-spectrum-success text-white';
-      case 'draft':
-      case 'inactive':
-        return 'bg-spectrum-info text-white';
-      case 'archived':
-      case 'maintenance':
-        return 'bg-spectrum-text-secondary text-white';
-      default:
-        return 'bg-spectrum-text-primary text-white';
+  // View dialogs
+  const [viewBlog, setViewBlog] = useState<Blog | null>(null);
+  const [viewVideo, setViewVideo] = useState<Video | null>(null);
+
+  // Edit dialogs
+  const [editBlog, setEditBlog] = useState<Blog | null>(null);
+  const [editVideo, setEditVideo] = useState<Video | null>(null);
+
+  // Delete dialogs
+  const [deleteBlogId, setDeleteBlogId] = useState<string | null>(null);
+  const [deleteVideoId, setDeleteVideoId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  // Load data on mount
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    // Don't show loading spinner if we already have data (for refresh operations)
+    if (blogs.length === 0 && videos.length === 0) {
+      setIsLoading(true);
+    }
+
+    try {
+      // Fetch both in parallel for faster loading
+      const [blogsData, videosData] = await Promise.all([
+        getAllBlogs(true),
+        getAllVideos(true)
+      ]);
+      setBlogs(blogsData);
+      setVideos(videosData);
+    } catch (error) {
+      toast({
+        title: "Error loading content",
+        description: "Failed to fetch blogs and videos",
+        variant: "destructive"
+      });
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  const toggleBlogStatus = (id: string) => {
-    setBlogs(blogs.map(blog => 
-      blog.id === id 
-        ? { ...blog, status: blog.status === 'published' ? 'draft' : 'published' as any }
-        : blog
-    ));
+  // Blog handlers
+  const handleCreateBlog = async (data: CreateBlogData) => {
+    try {
+      await createBlog(data);
+      toast({
+        title: "Blog created",
+        description: "Blog post has been created successfully"
+      });
+      await loadData();
+    } catch (error) {
+      toast({
+        title: "Error creating blog",
+        description: "Failed to create blog post",
+        variant: "destructive"
+      });
+      throw error;
+    }
   };
 
-  const toggleVideoStatus = (id: string) => {
-    setVideos(videos.map(video => 
-      video.id === id 
-        ? { ...video, status: video.status === 'active' ? 'inactive' : 'active' as any }
-        : video
-    ));
+  const handleUpdateBlog = async (id: string, data: UpdateBlogData) => {
+    try {
+      await updateBlog(id, data);
+      toast({
+        title: "Blog updated",
+        description: "Blog post has been updated successfully"
+      });
+      await loadData();
+    } catch (error) {
+      toast({
+        title: "Error updating blog",
+        description: "Failed to update blog post",
+        variant: "destructive"
+      });
+      throw error;
+    }
   };
 
-  const toggleGameStatus = (id: string) => {
-    setGames(games.map(game => 
-      game.id === id 
-        ? { ...game, status: game.status === 'active' ? 'inactive' : 'active' as any }
-        : game
-    ));
+  const handleToggleBlogVisibility = async (id: string) => {
+    try {
+      const isHidden = await toggleBlogVisibility(id);
+      toast({
+        title: isHidden ? "Blog hidden" : "Blog shown",
+        description: `Blog is now ${isHidden ? "hidden from" : "visible to"} users`
+      });
+      await loadData();
+    } catch (error) {
+      toast({
+        title: "Error toggling visibility",
+        description: "Failed to update blog visibility",
+        variant: "destructive"
+      });
+    }
   };
+
+  const handleDeleteBlog = async () => {
+    if (!deleteBlogId) return;
+
+    setIsDeleting(true);
+    try {
+      await deleteBlog(deleteBlogId);
+      toast({
+        title: "Blog deleted",
+        description: "Blog post has been permanently deleted"
+      });
+      setDeleteBlogId(null);
+      await loadData();
+    } catch (error) {
+      toast({
+        title: "Error deleting blog",
+        description: "Failed to delete blog post",
+        variant: "destructive"
+      });
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  // Video handlers
+  const handleCreateVideo = async (data: CreateVideoData) => {
+    try {
+      await createVideo(data);
+      toast({
+        title: "Video added",
+        description: "Video has been added successfully"
+      });
+      await loadData();
+    } catch (error) {
+      toast({
+        title: "Error adding video",
+        description: "Failed to add video",
+        variant: "destructive"
+      });
+      throw error;
+    }
+  };
+
+  const handleUpdateVideo = async (id: string, data: UpdateVideoData) => {
+    try {
+      await updateVideo(id, data);
+      toast({
+        title: "Video updated",
+        description: "Video has been updated successfully"
+      });
+      await loadData();
+    } catch (error) {
+      toast({
+        title: "Error updating video",
+        description: "Failed to update video",
+        variant: "destructive"
+      });
+      throw error;
+    }
+  };
+
+  const handleToggleVideoVisibility = async (id: string) => {
+    try {
+      const isHidden = await toggleVideoVisibility(id);
+      toast({
+        title: isHidden ? "Video hidden" : "Video shown",
+        description: `Video is now ${isHidden ? "hidden from" : "visible to"} users`
+      });
+      await loadData();
+    } catch (error) {
+      toast({
+        title: "Error toggling visibility",
+        description: "Failed to update video visibility",
+        variant: "destructive"
+      });
+    }
+  };
+
+  const handleDeleteVideo = async () => {
+    if (!deleteVideoId) return;
+
+    setIsDeleting(true);
+    try {
+      await deleteVideo(deleteVideoId);
+      toast({
+        title: "Video deleted",
+        description: "Video has been permanently deleted"
+      });
+      setDeleteVideoId(null);
+      await loadData();
+    } catch (error) {
+      toast({
+        title: "Error deleting video",
+        description: "Failed to delete video",
+        variant: "destructive"
+      });
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  const formatDate = (timestamp: any) => {
+    if (!timestamp) return 'N/A';
+
+    try {
+      // Handle Firestore Timestamp object
+      if (timestamp.toDate && typeof timestamp.toDate === 'function') {
+        return timestamp.toDate().toLocaleDateString();
+      }
+
+      // Handle Firestore server timestamp (seconds and nanoseconds)
+      if (timestamp._seconds !== undefined) {
+        const date = new Date(timestamp._seconds * 1000);
+        return date.toLocaleDateString();
+      }
+
+      // Handle regular Date object or string
+      const date = new Date(timestamp);
+      if (!isNaN(date.getTime())) {
+        return date.toLocaleDateString();
+      }
+
+      return 'N/A';
+    } catch (error) {
+      console.error('Date formatting error:', error);
+      return 'N/A';
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-spectrum-primary mx-auto"></div>
+          <p className="mt-4 text-spectrum-text-secondary">Loading content...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-spectrum-text-primary">Content Management</h1>
-          <p className="text-spectrum-text-secondary mt-1">Manage blogs, videos, and games for the SpectrumCare app</p>
-        </div>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogTrigger asChild>
-            <Button className="bg-spectrum-accent-primary hover:bg-spectrum-accent-primary/90 text-white">
-              <Plus className="w-4 h-4 mr-2" />
-              Add Content
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-[600px]">
-            <DialogHeader>
-              <DialogTitle>Add New Content</DialogTitle>
-              <DialogDescription>
-                Create new blog post, video content, or game for the app.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="title" className="text-right">
-                  Title
-                </Label>
-                <Input id="title" className="col-span-3" placeholder="Enter content title" />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="type" className="text-right">
-                  Type
-                </Label>
-                <Select>
-                  <SelectTrigger className="col-span-3">
-                    <SelectValue placeholder="Select content type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="blog">Blog Post</SelectItem>
-                    <SelectItem value="video">Video Content</SelectItem>
-                    <SelectItem value="game">Game</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="description" className="text-right">
-                  Description
-                </Label>
-                <Textarea id="description" className="col-span-3" placeholder="Enter description" />
-              </div>
-            </div>
-            <DialogFooter>
-              <Button type="submit" className="bg-spectrum-accent-primary hover:bg-spectrum-accent-primary/90 text-white">
-                Create Content
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+      <div>
+        <h1 className="text-2xl lg:text-3xl font-bold text-spectrum-text-primary">Content Management</h1>
+        <p className="text-spectrum-text-secondary mt-1">Manage blogs and videos for the SpectrumCare app</p>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -141,180 +302,227 @@ export const ContentManagementPage = () => {
             <span className="hidden sm:inline">Video Content</span>
             <span className="sm:hidden">Videos</span>
           </TabsTrigger>
-          <TabsTrigger value="games" className="flex items-center gap-2">
-            <Gamepad2 className="w-4 h-4" />
-            <span className="hidden sm:inline">Games</span>
-            <span className="sm:hidden">Games</span>
+          <TabsTrigger value="add" className="flex items-center gap-2">
+            <Plus className="w-4 h-4" />
+            <span className="hidden sm:inline">Add Content</span>
+            <span className="sm:hidden">Add</span>
           </TabsTrigger>
         </TabsList>
 
+        {/* Blog Posts Tab */}
         <TabsContent value="blogs" className="space-y-4">
-          <div className="grid gap-4">
-            {blogs.map((blog) => (
-              <Card key={blog.id}>
-                <CardHeader className="pb-3">
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-                    <div className="flex-1">
-                      <CardTitle className="text-lg">{blog.title}</CardTitle>
-                      <CardDescription className="mt-1">
-                        By {blog.author} • {new Date(blog.publishDate).toLocaleDateString()}
-                      </CardDescription>
+          {blogs.length === 0 ? (
+            <Card>
+              <CardContent className="flex flex-col items-center justify-center py-12">
+                <FileText className="w-12 h-12 text-spectrum-text-secondary mb-4" />
+                <p className="text-spectrum-text-secondary">No blog posts yet</p>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="grid gap-4">
+              {blogs.map((blog) => (
+                <Card
+                  key={blog.id}
+                  className={`cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02] hover:border-spectrum-accent-primary/30 ${blog.isHidden ? 'opacity-60' : ''}`}
+                  onClick={() => setViewBlog(blog)}
+                >
+                  <CardHeader className="pb-3">
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                      <div className="flex-1">
+                        <CardTitle className="text-lg">{blog.title}</CardTitle>
+                        <CardDescription className="mt-1 flex items-center gap-2 flex-wrap">
+                          <span className="flex items-center gap-1">
+                            <User className="w-3 h-3" />
+                            {blog.authorName}
+                          </span>
+                          <span>•</span>
+                          <span className="flex items-center gap-1">
+                            <Calendar className="w-3 h-3" />
+                            {formatDate(blog.createdAt)}
+                          </span>
+                        </CardDescription>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {blog.isHidden && (
+                          <Badge className="bg-spectrum-text-secondary text-white">
+                            Hidden
+                          </Badge>
+                        )}
+                        <Badge variant="outline" className="bg-spectrum-background text-spectrum-text-primary border-spectrum-text-primary/20">
+                          {blog.category}
+                        </Badge>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Badge className={getStatusColor(blog.status)}>
-                        {blog.status}
-                      </Badge>
-                      <Badge variant="outline" className="bg-spectrum-background text-spectrum-text-primary border-spectrum-text-primary/20">
-                        {blog.category}
-                      </Badge>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                      <p className="text-sm text-spectrum-text-secondary line-clamp-2 flex-1">
+                        {blog.summary}
+                      </p>
+                      <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleToggleBlogVisibility(blog.id)}
+                          className="text-spectrum-text-primary border-spectrum-text-primary/20 hover:bg-spectrum-background"
+                          title={blog.isHidden ? "Show blog" : "Hide blog"}
+                        >
+                          {blog.isHidden ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setEditBlog(blog)}
+                          className="text-spectrum-text-primary border-spectrum-text-primary/20 hover:bg-spectrum-background"
+                          title="Edit blog"
+                        >
+                          <Edit2 className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setDeleteBlogId(blog.id)}
+                          className="text-red-600 border-red-200 hover:bg-red-50"
+                          title="Delete blog"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
                     </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <div className="flex items-center gap-4 text-sm text-spectrum-text-secondary">
-                      <span className="flex items-center gap-1">
-                        <Eye className="w-4 h-4" />
-                        {blog.views} views
-                      </span>
-                      <span>{blog.tags.join(', ')}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => toggleBlogStatus(blog.id)}
-                        className="text-spectrum-text-primary border-spectrum-text-primary/20 hover:bg-spectrum-background"
-                      >
-                        {blog.status === 'published' ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                      </Button>
-                      <Button variant="outline" size="sm" className="text-spectrum-text-primary border-spectrum-text-primary/20 hover:bg-spectrum-background">
-                        <Edit2 className="w-4 h-4" />
-                      </Button>
-                      <Button variant="outline" size="sm" className="text-red-600 border-red-200 hover:bg-red-50">
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
         </TabsContent>
 
+        {/* Video Content Tab */}
         <TabsContent value="videos" className="space-y-4">
-          <div className="grid gap-4">
-            {videos.map((video) => (
-              <Card key={video.id}>
-                <CardHeader className="pb-3">
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-                    <div className="flex-1">
-                      <CardTitle className="text-lg">{video.title}</CardTitle>
-                      <CardDescription className="mt-1">
-                        Duration: {video.duration} • Uploaded: {new Date(video.uploadDate).toLocaleDateString()}
-                      </CardDescription>
+          {videos.length === 0 ? (
+            <Card>
+              <CardContent className="flex flex-col items-center justify-center py-12">
+                <Play className="w-12 h-12 text-spectrum-text-secondary mb-4" />
+                <p className="text-spectrum-text-secondary">No videos yet</p>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="grid gap-4">
+              {videos.map((video) => (
+                <Card
+                  key={video.id}
+                  className={`cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02] hover:border-spectrum-accent-primary/30 ${video.isHidden ? 'opacity-60' : ''}`}
+                  onClick={() => setViewVideo(video)}
+                >
+                  <CardHeader className="pb-3">
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                      <div className="flex-1">
+                        <CardTitle className="text-lg">{video.title}</CardTitle>
+                        <CardDescription className="mt-1">
+                          Duration: {video.duration} • Uploaded: {formatDate(video.createdAt)}
+                        </CardDescription>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {video.isHidden && (
+                          <Badge className="bg-spectrum-text-secondary text-white">
+                            Hidden
+                          </Badge>
+                        )}
+                        <Badge variant="outline" className="bg-spectrum-background text-spectrum-text-primary border-spectrum-text-primary/20">
+                          {video.category}
+                        </Badge>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Badge className={getStatusColor(video.status)}>
-                        {video.status}
-                      </Badge>
-                      <Badge variant="outline" className="bg-spectrum-background text-spectrum-text-primary border-spectrum-text-primary/20">
-                        {video.ageGroup}
-                      </Badge>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <div className="flex items-center gap-4 text-sm text-spectrum-text-secondary">
-                      <span className="flex items-center gap-1">
-                        <Eye className="w-4 h-4" />
-                        {video.views} views
-                      </span>
-                      <span>{video.category}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex items-center justify-end gap-2" onClick={(e) => e.stopPropagation()}>
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => toggleVideoStatus(video.id)}
+                        onClick={() => handleToggleVideoVisibility(video.id)}
                         className="text-spectrum-text-primary border-spectrum-text-primary/20 hover:bg-spectrum-background"
+                        title={video.isHidden ? "Show video" : "Hide video"}
                       >
-                        {video.status === 'active' ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                        {video.isHidden ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                       </Button>
-                      <Button variant="outline" size="sm" className="text-spectrum-text-primary border-spectrum-text-primary/20 hover:bg-spectrum-background">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setEditVideo(video)}
+                        className="text-spectrum-text-primary border-spectrum-text-primary/20 hover:bg-spectrum-background"
+                        title="Edit video"
+                      >
                         <Edit2 className="w-4 h-4" />
                       </Button>
-                      <Button variant="outline" size="sm" className="text-red-600 border-red-200 hover:bg-red-50">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setDeleteVideoId(video.id)}
+                        className="text-red-600 border-red-200 hover:bg-red-50"
+                        title="Delete video"
+                      >
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
         </TabsContent>
 
-        <TabsContent value="games" className="space-y-4">
-          <div className="grid gap-4">
-            {games.map((game) => (
-              <Card key={game.id}>
-                <CardHeader className="pb-3">
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-                    <div className="flex-1">
-                      <CardTitle className="text-lg">{game.name}</CardTitle>
-                      <CardDescription className="mt-1">
-                        {game.description}
-                      </CardDescription>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Badge className={getStatusColor(game.status)}>
-                        {game.status}
-                      </Badge>
-                      <Badge variant="outline" className="bg-spectrum-background text-spectrum-text-primary border-spectrum-text-primary/20">
-                        {game.ageGroup}
-                      </Badge>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <div className="flex items-center gap-4 text-sm text-spectrum-text-secondary">
-                      <span className="flex items-center gap-1">
-                        <Download className="w-4 h-4" />
-                        {game.downloads}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Star className="w-4 h-4" />
-                        {game.rating}
-                      </span>
-                      <span>{game.levels} levels</span>
-                      <span>{game.category}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => toggleGameStatus(game.id)}
-                        className="text-spectrum-text-primary border-spectrum-text-primary/20 hover:bg-spectrum-background"
-                      >
-                        {game.status === 'active' ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                      </Button>
-                      <Button variant="outline" size="sm" className="text-spectrum-text-primary border-spectrum-text-primary/20 hover:bg-spectrum-background">
-                        <Edit2 className="w-4 h-4" />
-                      </Button>
-                      <Button variant="outline" size="sm" className="text-red-600 border-red-200 hover:bg-red-50">
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+        {/* Add Content Tab */}
+        <TabsContent value="add">
+          <AddContentForm
+            onCreateBlog={handleCreateBlog}
+            onCreateVideo={handleCreateVideo}
+          />
         </TabsContent>
       </Tabs>
+
+      {/* Dialogs */}
+      <BlogViewDialog
+        blog={viewBlog}
+        open={!!viewBlog}
+        onOpenChange={(open) => !open && setViewBlog(null)}
+      />
+
+      <BlogEditDialog
+        blog={editBlog}
+        open={!!editBlog}
+        onOpenChange={(open) => !open && setEditBlog(null)}
+        onSave={handleUpdateBlog}
+      />
+
+      <VideoViewDialog
+        video={viewVideo}
+        open={!!viewVideo}
+        onOpenChange={(open) => !open && setViewVideo(null)}
+      />
+
+      <VideoEditDialog
+        video={editVideo}
+        open={!!editVideo}
+        onOpenChange={(open) => !open && setEditVideo(null)}
+        onSave={handleUpdateVideo}
+      />
+
+      <DeleteConfirmDialog
+        open={!!deleteBlogId}
+        onOpenChange={(open) => !open && setDeleteBlogId(null)}
+        onConfirm={handleDeleteBlog}
+        title="Delete Blog Post"
+        description="Are you sure you want to delete this blog post? This action cannot be undone."
+        isLoading={isDeleting}
+      />
+
+      <DeleteConfirmDialog
+        open={!!deleteVideoId}
+        onOpenChange={(open) => !open && setDeleteVideoId(null)}
+        onConfirm={handleDeleteVideo}
+        title="Delete Video"
+        description="Are you sure you want to delete this video? This action cannot be undone."
+        isLoading={isDeleting}
+      />
     </div>
   );
 };
