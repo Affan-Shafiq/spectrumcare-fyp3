@@ -38,7 +38,11 @@ app.use('/api/auth', require('./routes/authRoutes'));
 // Content routes
 app.use('/api/content', require('./routes/contentRoutes'));
 
+// Therapist routes
+app.use('/api/therapists', require('./routes/therapistRoutes'));
+
 // Additional routes will be added here as we build each page
+
 
 
 // Error handling middleware

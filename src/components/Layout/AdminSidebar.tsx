@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 
 interface SidebarProps {
   onLogout: () => void;
+  onCollapsedChange?: (collapsed: boolean) => void;
 }
 
 const sidebarItems = [
@@ -51,10 +52,15 @@ const sidebarItems = [
   }
 ];
 
-export const AdminSidebar = ({ onLogout }: SidebarProps) => {
+export const AdminSidebar = ({ onLogout, onCollapsedChange }: SidebarProps) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+
+  // Notify parent when collapsed state changes
+  useEffect(() => {
+    onCollapsedChange?.(isCollapsed);
+  }, [isCollapsed, onCollapsedChange]);
 
   return (
     <>
