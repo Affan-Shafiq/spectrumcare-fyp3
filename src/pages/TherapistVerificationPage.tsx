@@ -244,7 +244,7 @@ export const TherapistVerificationPage = () => {
                         <div className="text-sm">{formatDate(therapist.createdAt)}</div>
                       </TableCell>
                       <TableCell>
-                        <Badge className="bg-spectrum-accent-primary text-white">
+                        <Badge className="bg-spectrum-accent-primary hover:bg-spectrum-accent-primary text-white border-0">
                           <Clock className="w-3 h-3 mr-1" />
                           Pending
                         </Badge>
@@ -306,7 +306,7 @@ export const TherapistVerificationPage = () => {
                         <div className="text-sm">{formatDate(therapist.updatedAt || therapist.createdAt)}</div>
                       </TableCell>
                       <TableCell>
-                        <Badge className="bg-spectrum-success text-white">
+                        <Badge className="bg-spectrum-success hover:bg-spectrum-success text-white border-0">
                           <CheckCircle className="w-3 h-3 mr-1" />
                           Approved
                         </Badge>

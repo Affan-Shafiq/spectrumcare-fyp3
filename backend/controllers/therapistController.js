@@ -115,10 +115,9 @@ const updateTherapistStatus = async (req, res) => {
             });
         }
 
-        // Update status and isVerified flag
+        // Update status only (isVerified is for email verification, handled by mobile app)
         await db.collection('therapists').doc(id).update({
             status,
-            isVerified: status === 'approved',
             updatedAt: FieldValue.serverTimestamp()
         });
 
