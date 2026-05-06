@@ -41,6 +41,9 @@ app.use('/api/content', require('./routes/contentRoutes'));
 // Therapist routes
 app.use('/api/therapists', require('./routes/therapistRoutes'));
 
+// Community routes
+app.use('/api/community', require('./routes/communityRoutes'));
+
 // Additional routes will be added here as we build each page
 
 
