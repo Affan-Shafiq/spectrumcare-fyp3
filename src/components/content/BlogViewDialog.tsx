@@ -66,9 +66,19 @@ export const BlogViewDialog = ({ blog, open, onOpenChange }: BlogViewDialogProps
                     <div className="space-y-4">
                         {/* Metadata */}
                         <div className="flex flex-wrap gap-4 text-sm text-spectrum-text-secondary pb-4 border-b border-spectrum-text-primary/10">
-                            <div className="flex items-center gap-2">
-                                <User className="w-4 h-4" />
-                                <span>{blog.authorName}</span>
+                            <div className="flex flex-col gap-1">
+                                <div className="flex items-center gap-2">
+                                    <User className="w-4 h-4" />
+                                    <span className="font-medium text-spectrum-text-primary">{blog.authorName}</span>
+                                    {blog.authorRole && (
+                                        <Badge variant="secondary" className="text-[10px] uppercase h-4 px-1.5 bg-blue-50 text-blue-600 border-blue-100">
+                                            {blog.authorRole}
+                                        </Badge>
+                                    )}
+                                </div>
+                                {blog.authorCredentials && (
+                                    <span className="text-xs ml-6 opacity-70">{blog.authorCredentials}</span>
+                                )}
                             </div>
                             <div className="flex items-center gap-2">
                                 <Calendar className="w-4 h-4" />
@@ -80,23 +90,40 @@ export const BlogViewDialog = ({ blog, open, onOpenChange }: BlogViewDialogProps
                                     {blog.category}
                                 </Badge>
                             </div>
-                            {blog.isHidden && (
-                                <Badge className="bg-spectrum-text-secondary text-white">
-                                    Hidden
+                            {blog.audienceType && (
+                                <Badge variant="outline" className="bg-purple-50 text-purple-600 border-purple-100">
+                                    {blog.audienceType}
                                 </Badge>
                             )}
+                            {blog.qualityScore !== undefined && (
+                                <Badge variant="outline" className="bg-green-50 text-green-600 border-green-100">
+                                    Score: {blog.qualityScore}
+                                </Badge>
+                            )}
+
                         </div>
 
+                        {/* Tags */}
+                        {blog.tags && blog.tags.length > 0 && (
+                            <div className="flex flex-wrap gap-2">
+                                {blog.tags.map((tag, i) => (
+                                    <Badge key={i} variant="secondary" className="bg-slate-100 text-slate-600 border-none font-normal">
+                                        {tag}
+                                    </Badge>
+                                ))}
+                            </div>
+                        )}
+
                         {/* Summary */}
-                        <div>
-                            <h3 className="font-semibold text-spectrum-text-primary mb-2">Summary</h3>
-                            <p className="text-spectrum-text-secondary">{blog.summary}</p>
+                        <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100">
+                            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Summary</h3>
+                            <p className="text-spectrum-text-primary leading-relaxed">{blog.summary}</p>
                         </div>
 
                         {/* Content */}
-                        <div>
-                            <h3 className="font-semibold text-spectrum-text-primary mb-2">Content</h3>
-                            <div className="prose prose-sm max-w-none text-spectrum-text-secondary whitespace-pre-wrap">
+                        <div className="pt-2">
+                            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Blog Content</h3>
+                            <div className="prose prose-sm max-w-none text-spectrum-text-primary leading-loose whitespace-pre-wrap font-serif text-lg">
                                 {blog.content}
                             </div>
                         </div>

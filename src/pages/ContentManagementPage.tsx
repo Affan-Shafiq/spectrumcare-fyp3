@@ -127,22 +127,7 @@ export const ContentManagementPage = () => {
     }
   };
 
-  const handleToggleBlogVisibility = async (id: string) => {
-    try {
-      const isHidden = await toggleBlogVisibility(id);
-      toast({
-        title: isHidden ? "Blog hidden" : "Blog shown",
-        description: `Blog is now ${isHidden ? "hidden from" : "visible to"} users`
-      });
-      await loadData();
-    } catch (error) {
-      toast({
-        title: "Error toggling visibility",
-        description: "Failed to update blog visibility",
-        variant: "destructive"
-      });
-    }
-  };
+
 
   const handleDeleteBlog = async () => {
     if (!deleteBlogId) return;
@@ -204,22 +189,7 @@ export const ContentManagementPage = () => {
     }
   };
 
-  const handleToggleVideoVisibility = async (id: string) => {
-    try {
-      const isHidden = await toggleVideoVisibility(id);
-      toast({
-        title: isHidden ? "Video hidden" : "Video shown",
-        description: `Video is now ${isHidden ? "hidden from" : "visible to"} users`
-      });
-      await loadData();
-    } catch (error) {
-      toast({
-        title: "Error toggling visibility",
-        description: "Failed to update video visibility",
-        variant: "destructive"
-      });
-    }
-  };
+
 
   const handleDeleteVideo = async () => {
     if (!deleteVideoId) return;
@@ -323,7 +293,7 @@ export const ContentManagementPage = () => {
               {blogs.map((blog) => (
                 <Card
                   key={blog.id}
-                  className={`cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02] hover:border-spectrum-accent-primary/30 ${blog.isHidden ? 'opacity-60' : ''}`}
+                  className="cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02] hover:border-spectrum-accent-primary/30"
                   onClick={() => setViewBlog(blog)}
                 >
                   <CardHeader className="pb-3">
@@ -343,11 +313,6 @@ export const ContentManagementPage = () => {
                         </CardDescription>
                       </div>
                       <div className="flex items-center gap-2">
-                        {blog.isHidden && (
-                          <Badge className="bg-spectrum-text-secondary text-white">
-                            Hidden
-                          </Badge>
-                        )}
                         <Badge variant="outline" className="bg-spectrum-background text-spectrum-text-primary border-spectrum-text-primary/20">
                           {blog.category}
                         </Badge>
@@ -360,24 +325,18 @@ export const ContentManagementPage = () => {
                         {blog.summary}
                       </p>
                       <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => handleToggleBlogVisibility(blog.id)}
-                          className="text-spectrum-text-primary border-spectrum-text-primary/20 hover:bg-spectrum-background"
-                          title={blog.isHidden ? "Show blog" : "Hide blog"}
-                        >
-                          {blog.isHidden ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => setEditBlog(blog)}
-                          className="text-spectrum-text-primary border-spectrum-text-primary/20 hover:bg-spectrum-background"
-                          title="Edit blog"
-                        >
-                          <Edit2 className="w-4 h-4" />
-                        </Button>
+
+                        {blog.authorRole === 'admin' && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setEditBlog(blog)}
+                            className="text-spectrum-text-primary border-spectrum-text-primary/20 hover:bg-spectrum-background"
+                            title="Edit blog"
+                          >
+                            <Edit2 className="w-4 h-4" />
+                          </Button>
+                        )}
                         <Button
                           variant="outline"
                           size="sm"
@@ -410,7 +369,7 @@ export const ContentManagementPage = () => {
               {videos.map((video) => (
                 <Card
                   key={video.id}
-                  className={`cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02] hover:border-spectrum-accent-primary/30 ${video.isHidden ? 'opacity-60' : ''}`}
+                  className="cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-[1.02] hover:border-spectrum-accent-primary/30"
                   onClick={() => setViewVideo(video)}
                 >
                   <CardHeader className="pb-3">
@@ -422,11 +381,6 @@ export const ContentManagementPage = () => {
                         </CardDescription>
                       </div>
                       <div className="flex items-center gap-2">
-                        {video.isHidden && (
-                          <Badge className="bg-spectrum-text-secondary text-white">
-                            Hidden
-                          </Badge>
-                        )}
                         <Badge variant="outline" className="bg-spectrum-background text-spectrum-text-primary border-spectrum-text-primary/20">
                           {video.category}
                         </Badge>
@@ -435,15 +389,7 @@ export const ContentManagementPage = () => {
                   </CardHeader>
                   <CardContent>
                     <div className="flex items-center justify-end gap-2" onClick={(e) => e.stopPropagation()}>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleToggleVideoVisibility(video.id)}
-                        className="text-spectrum-text-primary border-spectrum-text-primary/20 hover:bg-spectrum-background"
-                        title={video.isHidden ? "Show video" : "Hide video"}
-                      >
-                        {video.isHidden ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
-                      </Button>
+
                       <Button
                         variant="outline"
                         size="sm"

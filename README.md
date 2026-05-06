@@ -5,8 +5,8 @@ A professional admin dashboard for the SpectrumCare autism screening and care ap
 ## 🚀 Quick Start
 
 ### Demo Credentials
-- **Username**: `admin@spectrumcare.com`
-- **Password**: `admin123`
+- **Username**: `raohq8@gmail.com`
+- **Password**: `123456`
 
 ### Features
 - **Dashboard Overview**: Key metrics and system status

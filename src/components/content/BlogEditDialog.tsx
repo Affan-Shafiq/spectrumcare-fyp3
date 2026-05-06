@@ -18,6 +18,11 @@ export const BlogEditDialog = ({ blog, open, onOpenChange, onSave }: BlogEditDia
     const [summary, setSummary] = useState("");
     const [content, setContent] = useState("");
     const [category, setCategory] = useState("");
+    const [authorName, setAuthorName] = useState("");
+    const [authorRole, setAuthorRole] = useState("");
+    const [authorCredentials, setAuthorCredentials] = useState("");
+    const [tags, setTags] = useState("");
+    const [audienceType, setAudienceType] = useState("");
     const [isLoading, setIsLoading] = useState(false);
 
     useEffect(() => {
@@ -26,6 +31,11 @@ export const BlogEditDialog = ({ blog, open, onOpenChange, onSave }: BlogEditDia
             setSummary(blog.summary);
             setContent(blog.content);
             setCategory(blog.category);
+            setAuthorName(blog.authorName || "Spectrum Admin");
+            setAuthorRole("admin");
+            setAuthorCredentials(blog.authorCredentials || "");
+            setTags(blog.tags?.join(", ") || "");
+            setAudienceType("generalized");
         }
     }, [blog]);
 
@@ -38,7 +48,12 @@ export const BlogEditDialog = ({ blog, open, onOpenChange, onSave }: BlogEditDia
                 title,
                 summary,
                 content,
-                category
+                category,
+                authorName,
+                authorRole,
+                authorCredentials,
+                tags: tags.split(',').map(t => t.trim()).filter(t => t),
+                audienceType
             });
             onOpenChange(false);
         } catch (error) {
@@ -58,23 +73,65 @@ export const BlogEditDialog = ({ blog, open, onOpenChange, onSave }: BlogEditDia
                 </DialogHeader>
 
                 <div className="space-y-4 py-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="edit-title">Title</Label>
+                            <Input
+                                id="edit-title"
+                                value={title}
+                                onChange={(e) => setTitle(e.target.value)}
+                                placeholder="Enter blog title"
+                            />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="edit-category">Category</Label>
+                            <Input
+                                id="edit-category"
+                                value={category}
+                                onChange={(e) => setCategory(e.target.value)}
+                                placeholder="e.g., ASD Basics"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="edit-author-name">Author Name</Label>
+                            <Input
+                                id="edit-author-name"
+                                value={authorName}
+                                onChange={(e) => setAuthorName(e.target.value)}
+                                placeholder="Full name"
+                            />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="edit-audience">Audience Type</Label>
+                            <Input
+                                id="edit-audience"
+                                value={audienceType}
+                                disabled
+                                className="bg-slate-50 text-slate-500"
+                            />
+                        </div>
+                    </div>
+
                     <div className="space-y-2">
-                        <Label htmlFor="edit-title">Title</Label>
+                        <Label htmlFor="edit-author-credentials">Author Credentials</Label>
                         <Input
-                            id="edit-title"
-                            value={title}
-                            onChange={(e) => setTitle(e.target.value)}
-                            placeholder="Enter blog title"
+                            id="edit-author-credentials"
+                            value={authorCredentials}
+                            onChange={(e) => setAuthorCredentials(e.target.value)}
+                            placeholder="e.g., Child Speech Therapy"
                         />
                     </div>
 
                     <div className="space-y-2">
-                        <Label htmlFor="edit-category">Category</Label>
+                        <Label htmlFor="edit-tags">Tags (comma separated)</Label>
                         <Input
-                            id="edit-category"
-                            value={category}
-                            onChange={(e) => setCategory(e.target.value)}
-                            placeholder="e.g., autism-awareness, parenting-tips"
+                            id="edit-tags"
+                            value={tags}
+                            onChange={(e) => setTags(e.target.value)}
+                            placeholder="#Autism, #ASDBasics"
                         />
                     </div>
 

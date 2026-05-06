@@ -136,7 +136,7 @@ export const apiCall = async (
 
         if (!response.ok) {
             const errorData = await response.json().catch(() => ({}));
-            throw new Error(errorData.error?.message || 'API request failed');
+            throw new Error(errorData.message || errorData.error?.message || 'API request failed');
         }
 
         return await response.json();

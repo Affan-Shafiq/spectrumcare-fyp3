@@ -7,19 +7,43 @@ export interface Blog {
     summary: string;
     content: string;
     authorName: string;
+    authorRole?: string;
+    authorCredentials?: string;
     category: string;
+    tags?: string[];
     isHidden: boolean;
+    publicationStatus?: string;
+    qualityScore?: number;
+    audienceType?: string;
     createdAt: any;
     updatedAt: any;
+    workflow?: {
+        state: string;
+        reviewDecision?: string;
+        reviewedAt?: any;
+        publishedAt?: any;
+    };
 }
 
 export interface Video {
     id: string;
     title: string;
     youtubeLink: string;
-    duration: string;
+    summary: string;
     category: string;
+    sourceOrg?: string;
+    displaySource?: string;
+    whyThisHelps?: string;
+    sourceCredibility?: string;
+    minAge?: number;
+    maxAge?: number;
     isHidden: boolean;
+    tags?: string[];
+    urduVersion?: {
+        title: string;
+        summary: string;
+        whyThisHelps: string;
+    };
     createdAt: any;
     updatedAt: any;
 }
@@ -29,28 +53,35 @@ export interface CreateBlogData {
     summary: string;
     content: string;
     category: string;
+    authorName: string;
+    authorRole?: string;
+    authorCredentials?: string;
+    tags?: string[];
+    audienceType?: string;
 }
 
-export interface UpdateBlogData {
-    title?: string;
-    summary?: string;
-    content?: string;
-    category?: string;
-}
+export interface UpdateBlogData extends Partial<CreateBlogData> {}
 
 export interface CreateVideoData {
     title: string;
     youtubeLink: string;
-    duration: string;
+    summary: string;
     category: string;
+    sourceOrg?: string;
+    displaySource?: string;
+    whyThisHelps?: string;
+    sourceCredibility?: string;
+    minAge?: number;
+    maxAge?: number;
+    tags?: string[];
+    urduVersion?: {
+        title: string;
+        summary: string;
+        whyThisHelps: string;
+    };
 }
 
-export interface UpdateVideoData {
-    title?: string;
-    youtubeLink?: string;
-    duration?: string;
-    category?: string;
-}
+export interface UpdateVideoData extends Partial<CreateVideoData> {}
 
 // ==================== BLOG SERVICES ====================
 
