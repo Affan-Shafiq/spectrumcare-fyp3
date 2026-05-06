@@ -87,7 +87,11 @@ const getBlogById = async (req, res) => {
  */
 const createBlog = async (req, res) => {
     try {
-        const { title, summary, content, category } = req.body;
+        const { 
+            title, summary, content, category, 
+            authorName, authorRole, authorCredentials, 
+            tags, audienceType 
+        } = req.body;
         const db = getFirestore();
 
         // Validation
@@ -101,14 +105,68 @@ const createBlog = async (req, res) => {
         }
 
         const blogData = {
+            // Core Info
             title,
             summary,
             content,
             category,
-            authorName: req.admin.fullName, // From auth middleware
+            contentType: 'blog',
+            language: 'en',
+            schemaVersion: 2,
+            
+            // Author Info
+            authorName: authorName || req.admin.fullName,
+            authorRole: authorRole || 'admin',
+            authorCredentials: authorCredentials || '',
+            authorId: null, // Admin created
+            
+            // Metadata & Quality
+            tags: tags || [],
+            audienceType: audienceType || 'generalized',
+            qualityScore: 90,
+            qualityFlags: [],
+            keyTakeaways: [],
+            coverImageUrl: null,
+            urduVersion: null,
+            sourceContext: null,
+            reviewNotes: null,
+            
+            // Visibility & Status
             isHidden: false,
+            publicationStatus: 'published',
+            
+            // Age Targeting
+            minAge: null,
+            maxAge: null,
+            
+            // Targeting (Simplified for admin)
+            targetParentId: null,
+            targetChildId: null,
+            targeting: {
+                scope: 'global',
+                parentIds: [],
+                childIds: [],
+                cohortIds: []
+            },
+            
+            // Workflow
+            workflow: {
+                state: 'published',
+                reviewDecision: 'approved',
+                reviewNotes: null,
+                submittedAt: FieldValue.serverTimestamp(),
+                submittedByUserId: null,
+                reviewedAt: FieldValue.serverTimestamp(),
+                reviewedByUserId: null,
+                publishedAt: FieldValue.serverTimestamp(),
+                publishedByUserId: null
+            },
+            
+            // Timestamps
             createdAt: FieldValue.serverTimestamp(),
-            updatedAt: FieldValue.serverTimestamp()
+            updatedAt: FieldValue.serverTimestamp(),
+            publishedAt: FieldValue.serverTimestamp(),
+            reviewedAt: FieldValue.serverTimestamp()
         };
 
         const docRef = await db.collection('blogs').add(blogData);
@@ -135,7 +193,11 @@ const createBlog = async (req, res) => {
 const updateBlog = async (req, res) => {
     try {
         const { id } = req.params;
-        const { title, summary, content, category } = req.body;
+        const { 
+            title, summary, content, category,
+            authorName, authorRole, authorCredentials,
+            tags, audienceType, isHidden
+        } = req.body;
         const db = getFirestore();
 
         // Check if blog exists
@@ -158,6 +220,12 @@ const updateBlog = async (req, res) => {
         if (summary !== undefined) updateData.summary = summary;
         if (content !== undefined) updateData.content = content;
         if (category !== undefined) updateData.category = category;
+        if (authorName !== undefined) updateData.authorName = authorName;
+        if (authorRole !== undefined) updateData.authorRole = authorRole;
+        if (authorCredentials !== undefined) updateData.authorCredentials = authorCredentials;
+        if (tags !== undefined) updateData.tags = tags;
+        if (audienceType !== undefined) updateData.audienceType = audienceType;
+        if (isHidden !== undefined) updateData.isHidden = isHidden;
 
         await db.collection('blogs').doc(id).update(updateData);
 
@@ -336,25 +404,52 @@ const getVideoById = async (req, res) => {
  */
 const createVideo = async (req, res) => {
     try {
-        const { title, youtubeLink, duration, category } = req.body;
+        const { 
+            title, youtubeLink, summary, category,
+            sourceOrg, displaySource, whyThisHelps,
+            sourceCredibility, minAge, maxAge,
+            tags, urduVersion
+        } = req.body;
         const db = getFirestore();
 
         // Validation
-        if (!title || !youtubeLink || !duration || !category) {
+        if (!title || !youtubeLink || !summary || !category) {
             return res.status(400).json({
                 error: {
-                    message: 'Missing required fields: title, youtubeLink, duration, category',
+                    message: 'Missing required fields: title, youtubeLink, summary, category',
                     code: 'VALIDATION_ERROR'
                 }
             });
         }
 
         const videoData = {
+            // Core Info
             title,
             youtubeLink,
-            duration,
+            summary,
             category,
+            contentType: 'video',
+            language: 'en',
+            
+            // Source & Help Info
+            sourceOrg: sourceOrg || '',
+            displaySource: displaySource || '',
+            whyThisHelps: whyThisHelps || '',
+            sourceCredibility: sourceCredibility || '',
+            
+            // Age Targeting
+            minAge: minAge !== undefined ? minAge : 0,
+            maxAge: maxAge !== undefined ? maxAge : 18,
+            
+            // Metadata
+            tags: tags || [],
+            urduVersion: urduVersion || null,
+            thumbnailUrl: null,
+            
+            // Status
             isHidden: false,
+            
+            // Timestamps
             createdAt: FieldValue.serverTimestamp(),
             updatedAt: FieldValue.serverTimestamp()
         };
@@ -383,7 +478,12 @@ const createVideo = async (req, res) => {
 const updateVideo = async (req, res) => {
     try {
         const { id } = req.params;
-        const { title, youtubeLink, duration, category } = req.body;
+        const { 
+            title, youtubeLink, summary, category,
+            sourceOrg, displaySource, whyThisHelps,
+            sourceCredibility, minAge, maxAge,
+            tags, urduVersion, isHidden
+        } = req.body;
         const db = getFirestore();
 
         const videoDoc = await db.collection('videoResources').doc(id).get();
@@ -402,8 +502,17 @@ const updateVideo = async (req, res) => {
 
         if (title !== undefined) updateData.title = title;
         if (youtubeLink !== undefined) updateData.youtubeLink = youtubeLink;
-        if (duration !== undefined) updateData.duration = duration;
+        if (summary !== undefined) updateData.summary = summary;
         if (category !== undefined) updateData.category = category;
+        if (sourceOrg !== undefined) updateData.sourceOrg = sourceOrg;
+        if (displaySource !== undefined) updateData.displaySource = displaySource;
+        if (whyThisHelps !== undefined) updateData.whyThisHelps = whyThisHelps;
+        if (sourceCredibility !== undefined) updateData.sourceCredibility = sourceCredibility;
+        if (minAge !== undefined) updateData.minAge = minAge;
+        if (maxAge !== undefined) updateData.maxAge = maxAge;
+        if (tags !== undefined) updateData.tags = tags;
+        if (urduVersion !== undefined) updateData.urduVersion = urduVersion;
+        if (isHidden !== undefined) updateData.isHidden = isHidden;
 
         await db.collection('videoResources').doc(id).update(updateData);
 
