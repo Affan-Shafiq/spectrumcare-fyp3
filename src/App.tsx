@@ -12,6 +12,7 @@ import { CommunityModerationPage } from "./pages/CommunityModerationPage";
 import { ContentManagementPage } from "./pages/ContentManagementPage";
 import { TherapistVerificationPage } from "./pages/TherapistVerificationPage";
 import { AdminLayout } from "./components/Layout/AdminLayout";
+import { LandingPage } from "./landing/LandingPage";
 import { isAuthenticated, logout, verifyToken } from "./services/authService";
 import { auth } from "./config/firebase";
 
@@ -96,7 +97,8 @@ const AppContent = () => {
       <Sonner />
       {!isAuth ? (
         <Routes>
-          <Route path="/" element={<LoginPage onLogin={handleLogin} />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage onLogin={handleLogin} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       ) : (

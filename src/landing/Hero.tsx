@@ -1,50 +1,62 @@
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { HiOutlineSparkles } from "react-icons/hi2";
+import { FiDownload, FiPlayCircle } from "react-icons/fi";
+import { Link } from "react-router-dom";
 
 export const Hero = () => {
   return (
-    <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-      {/* Background Decor */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-spectrum-primary/10 blur-[120px]" />
-        <div className="absolute bottom-[10%] right-[-5%] w-[30%] h-[30%] rounded-full bg-spectrum-secondary/10 blur-[100px]" />
-      </div>
+    <section id="about" className="relative py-16 lg:py-24 overflow-hidden bg-white">
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 xl:px-16">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-spectrum-primary/5 border border-spectrum-primary/10 text-spectrum-primary text-xs font-bold uppercase tracking-wider mb-8 animate-fade-in">
-          <Sparkles className="w-3 h-3" />
-          Revolutionizing Autism Care
-        </div>
-        
-        <h1 className="text-5xl lg:text-7xl font-extrabold tracking-tight text-gray-900 mb-6 leading-[1.1]">
-          Empowering Every <br />
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-spectrum-primary via-spectrum-accent-primary to-spectrum-secondary">
-            Spectrum of Potential
-          </span>
-        </h1>
-        
-        <p className="max-w-2xl mx-auto text-lg lg:text-xl text-gray-600 mb-10 leading-relaxed">
-          Comprehensive tools for families, therapists, and communities to support autism journey with data-driven insights and compassionate care.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button className="h-14 px-8 bg-spectrum-primary hover:bg-spectrum-secondary text-white text-lg font-semibold rounded-2xl shadow-xl shadow-spectrum-primary/20 transition-all group">
-            Start Free Trial
-            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </Button>
-          <Button variant="outline" className="h-14 px-8 text-lg font-semibold rounded-2xl border-2 hover:bg-gray-50 transition-colors">
-            Book a Demo
-          </Button>
-        </div>
-
-        {/* Dashboard Preview Placeholder */}
-        <div className="mt-20 relative max-w-5xl mx-auto">
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent z-10" />
-          <div className="rounded-3xl border border-gray-200 bg-white p-2 shadow-2xl overflow-hidden">
-            <div className="aspect-[16/9] bg-gray-50 rounded-2xl flex items-center justify-center border border-dashed border-gray-300">
-              <span className="text-gray-400 font-medium">Dashboard Preview Placeholder</span>
+          {/* Left Text Section */}
+          <div className="lg:w-1/2 flex flex-col gap-6">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full w-fit" style={{ backgroundColor: '#88BDDE20' }}>
+              <HiOutlineSparkles className="w-4 h-4" style={{ color: '#88BDDE' }} />
+              <span className="font-semibold text-sm" style={{ color: '#355070' }}>Built for families, backed by experts</span>
             </div>
+
+            <h1 style={{ fontFamily: "'Nunito', sans-serif", color: '#355070' }} className="text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold leading-tight">
+              Helping your child grow, learn, and thrive
+            </h1>
+
+            <p className="text-gray-500 text-lg leading-relaxed max-w-xl">
+              SpectrumCare gives parents simple, fun tools to support their child's development - from early screening to personalized learning activities, all in one friendly app.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-3 mt-2">
+              <a 
+                href="/SpectrumCare.apk" 
+                download
+                className="h-14 px-8 rounded-full text-white text-base font-bold shadow-lg transition-all hover:shadow-xl hover:scale-105 active:scale-95 flex items-center gap-2"
+                style={{ backgroundColor: '#355070' }}
+              >
+                <FiDownload className="w-5 h-5" />
+                Get the App
+              </a>
+              {/* <button
+                className="h-14 px-8 rounded-full text-base font-bold border-2 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
+                style={{ borderColor: '#355070', color: '#355070' }}
+              >
+                <FiPlayCircle className="w-5 h-5" />
+                Watch Demo
+              </button> */}
+            </div>
+
+            <p className="text-sm text-gray-400 mt-2 italic">
+              Not a replacement for diagnosis - a first step toward early support.
+            </p>
           </div>
+
+          {/* Right Image Section */}
+          <div className="lg:w-1/2 relative flex justify-center">
+            <img
+              src="/landing-phones.png"
+              alt="SpectrumCare App showing learning activities on phones"
+              className="max-w-full h-auto animate-fade-in"
+              // style={{ maxHeight: '70px', objectFit: 'contain' }}
+            />
+          </div>
+
         </div>
       </div>
     </section>

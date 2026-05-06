@@ -1,78 +1,85 @@
-import { Brain, Users, Activity, MessageSquare, Shield, Globe } from "lucide-react";
+import { FiClipboard, FiSmile, FiBarChart2, FiBookOpen, FiUsers, FiLock } from "react-icons/fi";
 
 const features = [
   {
-    title: "AI-Powered Analytics",
-    description: "Deep insights into behavioral patterns using state-of-the-art machine learning models.",
-    icon: Brain,
-    color: "text-blue-500",
-    bg: "bg-blue-50"
+    title: "Developmental Screening",
+    description: "Simple, guided questions help you understand where your child is.",
+    icon: FiClipboard,
+    color: "#88BDDE",
   },
   {
-    title: "Community Support",
-    description: "Connect with families and experts in a safe, moderated community environment.",
-    icon: Users,
-    color: "text-spectrum-primary",
-    bg: "bg-spectrum-primary/10"
-  },
-  {
-    title: "Therapist Verification",
-    description: "Access a verified network of qualified therapists and healthcare professionals.",
-    icon: Shield,
-    color: "text-green-500",
-    bg: "bg-green-50"
+    title: "Play-Based Learning",
+    description: "Fun games designed by therapists to build key skills.",
+    icon: FiSmile,
+    color: "#CDEAC0",
   },
   {
     title: "Progress Tracking",
-    description: "Visualized progress reports and activity tracking to monitor development goals.",
-    icon: Activity,
-    color: "text-orange-500",
-    bg: "bg-orange-50"
+    description: "See how your child is growing with visual reports.",
+    icon: FiBarChart2,
+    color: "#E7BE88",
   },
   {
-    title: "Resource Hub",
-    description: "A curated library of articles, videos, and tools tailored for individual needs.",
-    icon: Globe,
-    color: "text-purple-500",
-    bg: "bg-purple-50"
+    title: "Parent Resources",
+    description: "Helpful articles and guides written in plain language.",
+    icon: FiBookOpen,
+    color: "#DDADFF",
   },
   {
-    title: "Secure Communication",
-    description: "Encrypted messaging and data protection following global healthcare standards.",
-    icon: MessageSquare,
-    color: "text-red-500",
-    bg: "bg-red-50"
-  }
+    title: "Community Support",
+    description: "Connect with families who truly understand.",
+    icon: FiUsers,
+    color: "#88BDDE",
+  },
+  {
+    title: "Safe and Private",
+    description: "Your family's data is protected and secure.",
+    icon: FiLock,
+    color: "#CDEAC0",
+  },
 ];
 
 export const Features = () => {
   return (
-    <section id="features" className="py-24 bg-gray-50/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-            Everything you need for comprehensive care
-          </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Our platform provides integrated solutions designed specifically for the autism community.
-          </p>
-        </div>
+    <section id="features" className="py-20 lg:py-28 overflow-hidden" style={{ backgroundColor: '#F5F5F5' }}>
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 xl:px-16">
+        <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20">
+          
+          {/* Left Image */}
+          <div className="lg:w-1/2 flex justify-center relative">
+            <div className="absolute inset-0 bg-[#CDEAC0] opacity-20 blur-3xl rounded-full scale-150 transform translate-x-10 -translate-y-10" />
+            <img src="/landing-page-images/graphic 2.png" alt="SpectrumCare Features" className="max-w-full h-auto object-contain relative z-10 hover:-translate-y-2 transition-transform duration-500" style={{ maxHeight: '600px' }} />
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
-            <div 
-              key={index}
-              className="p-8 rounded-3xl bg-white border border-gray-100 hover:border-spectrum-primary/20 hover:shadow-xl hover:shadow-spectrum-primary/5 transition-all group"
-            >
-              <div className={`w-14 h-14 ${feature.bg} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-                <feature.icon className={`w-7 h-7 ${feature.color}`} />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
-              <p className="text-gray-600 leading-relaxed">
-                {feature.description}
+          {/* Right Text */}
+          <div className="lg:w-1/2 flex flex-col gap-6">
+            <div>
+              <span className="inline-block text-sm font-bold uppercase tracking-wider mb-3" style={{ color: '#88BDDE' }}>
+                What's inside
+              </span>
+              <h2 className="text-3xl lg:text-4xl xl:text-5xl font-extrabold mb-6" style={{ fontFamily: "'Nunito', sans-serif", color: '#355070' }}>
+                Tools that make a real difference
+              </h2>
+              <p className="text-lg text-gray-500 leading-relaxed">
+                Everything is designed to be joyful, engaging, and easy to use - no medical background needed. Let your kids explore safely.
               </p>
             </div>
-          ))}
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8 mt-6">
+              {features.map((feature, index) => (
+                <div key={index} className="flex gap-4 items-start">
+                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${feature.color}30` }}>
+                    <feature.icon className="w-6 h-6" style={{ color: "#355070" }} />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-base mb-1" style={{ color: '#355070' }}>{feature.title}</h3>
+                    <p className="text-sm text-gray-500 leading-relaxed">{feature.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
